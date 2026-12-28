@@ -4,7 +4,7 @@
 \details Defines dependency injection, object activation, auto-registration, ViewModel resolution, navigation, and event contracts without concrete runtime implementation.
 \author Dreamine Core Team
 \date 2026-04-29
-\version 1.0.7
+\version 1.1.0
 -->
 
 # Dreamine.MVVM.Interfaces
@@ -17,10 +17,11 @@
 [![.NET](https://img.shields.io/badge/.NET-8-512BD4)](https://dotnet.microsoft.com/)
 [![NuGet](https://img.shields.io/nuget/v/Dreamine.MVVM.Interfaces.svg)](https://www.nuget.org/packages/Dreamine.MVVM.Interfaces)
 [![Downloads](https://img.shields.io/nuget/dt/Dreamine.MVVM.Interfaces.svg)](https://www.nuget.org/packages/Dreamine.MVVM.Interfaces)
-[![Docs](https://img.shields.io/badge/Docs-dreamine.kr-2CA5E0)](https://dreamine.kr)
-[![Guide](https://img.shields.io/badge/Guide-dreamine.kr-2CA5E0)](https://dreamine.kr)
-[![Playground](https://img.shields.io/badge/Playground-dreamine.kr-7B2CBF)](https://dreamine.kr)
-[![Book](https://img.shields.io/badge/Book-Practical%20MVVM%20Architecture-black)](https://dreamine.kr)
+[![Docs](https://img.shields.io/badge/Docs-dreamine.kr-2CA5E0)](https://dreamine.kr/libraries?lang=en)
+[![Guide](https://img.shields.io/badge/Guide-dreamine.kr-2CA5E0)](https://dreamine.kr/guide?lang=en)
+[![Playground](https://img.shields.io/badge/Playground-dreamine.kr-7B2CBF)](https://dreamine.kr/playground?lang=en)
+[![Book](https://img.shields.io/badge/Book-MVVM%20Architecture-black)](https://bookk.co.kr/bookStore/69c0f1b41461ec1ae849a0f6)
+![.NET Standard 2.1](https://img.shields.io/badge/.NET%20Standard-2.1-512BD4.svg)
 
 **Dreamine.MVVM.Interfaces** defines shared abstraction contracts used across the Dreamine MVVM framework.
 
@@ -31,6 +32,39 @@ The purpose of this package is to keep Dreamine modules loosely coupled and to p
 [➡️ 한국어 문서 보기](./README_ko.md)
 
 ---
+
+## Install 1.1.0 and try it
+
+This branch targets net8.0 + netstandard2.1. Build the .NET Standard target with C# 8. SDK 9 and 10 applications consume the compatible .NET 8 asset.
+
+Check that your configured source contains the version below. Before publication, use a local feed containing the build. The NuGet badge links to the published versions.
+
+```sh
+dotnet add package Dreamine.MVVM.Interfaces --version 1.1.0
+```
+
+### Example
+
+```csharp
+using Dreamine.MVVM.Interfaces.Events;
+
+internal sealed class OrderChanged : IEventBase { }
+```
+
+```mermaid
+flowchart LR
+    App --> Interfaces
+```
+
+### Upgrade and release notes
+
+Consumers can use the same event contracts on both targets. An event publisher can outlive the screen. Disconnect its handlers when the screen closes permanently.
+
+No public member was removed. Check the following when migrating.
+
+### Troubleshooting
+
+If restore reports NU1202, inspect the resolved versions. The 1.0.7 package only has a net8.0 assembly.
 
 ## What this library provides
 
@@ -275,7 +309,7 @@ Dreamine.MVVM.Interfaces prioritizes:
 
 ## Requirements
 
-- **.NET**: `net8.0`
+- `net8.0` · `netstandard2.1`
 - No WPF dependency
 - No concrete runtime implementation dependency
 
@@ -291,7 +325,7 @@ Or add to your project file:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Dreamine.MVVM.Interfaces" Version="1.0.7" />
+  <PackageReference Include="Dreamine.MVVM.Interfaces" Version="1.1.0" />
 </ItemGroup>
 ```
 

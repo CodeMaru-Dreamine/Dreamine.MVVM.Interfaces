@@ -1,7 +1,8 @@
-namespace Dreamine.MVVM.Interfaces;
-
-public interface IActivatable
+namespace Dreamine.MVVM.Interfaces
 {
-    void Activate();
-    void Deactivate();
+    public interface IActivatable
+    {
+        void Activate();
+        void Deactivate();
+    }
 }

@@ -1,7 +1,8 @@
-namespace Dreamine.MVVM.Interfaces;
-
-public interface IVisibilityAware
+namespace Dreamine.MVVM.Interfaces
 {
-    void OnShown();
-    void OnHidden();
+    public interface IVisibilityAware
+    {
+        void OnShown();
+        void OnHidden();
+    }
 }

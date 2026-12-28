@@ -4,7 +4,7 @@
 \details 구체 런타임 구현 없이 의존성 주입, 객체 생성, 자동 등록, ViewModel 해석, 내비게이션, 이벤트 계약을 정의합니다.
 \author Dreamine Core Team
 \date 2026-04-29
-\version 1.0.7
+\version 1.1.0
 -->
 
 # Dreamine.MVVM.Interfaces
@@ -17,10 +17,11 @@
 [![.NET](https://img.shields.io/badge/.NET-8-512BD4)](https://dotnet.microsoft.com/)
 [![NuGet](https://img.shields.io/nuget/v/Dreamine.MVVM.Interfaces.svg)](https://www.nuget.org/packages/Dreamine.MVVM.Interfaces)
 [![Downloads](https://img.shields.io/nuget/dt/Dreamine.MVVM.Interfaces.svg)](https://www.nuget.org/packages/Dreamine.MVVM.Interfaces)
-[![문서](https://img.shields.io/badge/문서-dreamine.kr-2CA5E0)](https://dreamine.kr)
-[![가이드](https://img.shields.io/badge/가이드-dreamine.kr-2CA5E0)](https://dreamine.kr)
-[![플레이그라운드](https://img.shields.io/badge/플레이그라운드-dreamine.kr-7B2CBF)](https://dreamine.kr)
-[![도서](https://img.shields.io/badge/도서-실전%20MVVM%20아키텍처-black)](https://dreamine.kr)
+[![문서](https://img.shields.io/badge/%EB%AC%B8%EC%84%9C-dreamine.kr-2CA5E0)](https://dreamine.kr/libraries)
+[![가이드](https://img.shields.io/badge/%EA%B0%80%EC%9D%B4%EB%93%9C-dreamine.kr-2CA5E0)](https://dreamine.kr/guide)
+[![플레이그라운드](https://img.shields.io/badge/%ED%94%8C%EB%A0%88%EC%9D%B4%EA%B7%B8%EB%9D%BC%EC%9A%B4%EB%93%9C-dreamine.kr-7B2CBF)](https://dreamine.kr/playground)
+[![도서](https://img.shields.io/badge/%EB%8F%84%EC%84%9C-%EB%AC%B4%EB%84%88%EC%A7%80%EC%A7%80_%EC%95%8A%EB%8A%94_%EA%B5%AC%EC%A1%B0%EB%A5%BC_%EB%A7%8C%EB%93%9C%EB%8A%94_%EB%B2%95-black)](https://bookk.co.kr/bookStore/69c0f1b41461ec1ae849a0f6)
+![.NET Standard 2.1](https://img.shields.io/badge/.NET%20Standard-2.1-512BD4.svg)
 
 **Dreamine.MVVM.Interfaces**는 Dreamine MVVM 프레임워크 전반에서 사용하는 공유 추상 계약을 정의합니다.
 
@@ -31,6 +32,39 @@
 [➡️ English Version](./README.md)
 
 ---
+
+## 1.1.0 설치 및 빠른 시작
+
+이 브랜치의 대상은 net8.0 + netstandard2.1입니다. .NET Standard 대상은 C# 8로 빌드합니다. SDK 9와 10의 앱은 호환되는 .NET 8 자산을 사용합니다.
+
+패키지 원본에서 아래 버전이 제공되는지 먼저 확인하세요. 공개 전에는 해당 버전을 포함한 로컬 피드를 사용합니다. 공개 버전은 상단 NuGet 배지에서 확인할 수 있습니다.
+
+```sh
+dotnet add package Dreamine.MVVM.Interfaces --version 1.1.0
+```
+
+### 예제
+
+```csharp
+using Dreamine.MVVM.Interfaces.Events;
+
+internal sealed class OrderChanged : IEventBase { }
+```
+
+```mermaid
+flowchart LR
+    App --> Interfaces
+```
+
+### 업그레이드와 변경 사항
+
+두 대상에서 같은 이벤트 계약을 사용합니다. 발행자가 화면보다 오래 살아남을 수 있으므로 최종 종료 시 핸들러를 해제합니다.
+
+기존 공개 멤버를 제거하지 않았습니다. 이전 버전에서 올릴 때 아래 사항을 확인하세요.
+
+### 문제 해결
+
+NU1202가 발생하면 실제 선택된 버전을 확인하세요. 1.0.7에는 net8.0 어셈블리만 들어 있습니다.
 
 ## 이 라이브러리가 제공하는 것
 
@@ -275,7 +309,7 @@ Dreamine.MVVM.Interfaces는 다음을 우선합니다.
 
 ## 요구사항
 
-- **.NET**: `net8.0`
+- `net8.0` · `netstandard2.1`
 - WPF 의존성 없음
 - 구체 런타임 구현 의존성 없음
 
@@ -291,7 +325,7 @@ dotnet add package Dreamine.MVVM.Interfaces
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Dreamine.MVVM.Interfaces" Version="1.0.7" />
+  <PackageReference Include="Dreamine.MVVM.Interfaces" Version="1.1.0" />
 </ItemGroup>
 ```
 
